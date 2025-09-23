@@ -27,8 +27,16 @@ export const mount = function(state, ops) {
   let renderer,
     middlewares = [callAction];
 
-  const render = _ =>
-    isFunction(renderer) && setTimeout(() => renderer(wrappedState.state));
+  let renderScheduled = false;
+  const render = (_) => {
+    if (isFunction(renderer) && !renderScheduled) {
+      renderScheduled = true;
+      setTimeout(() => {
+        renderScheduled = false;
+        renderer(wrappedState.state);
+      });
+    }
+  };
 
   const renderAfter = fn => (...args) => doto(fn(...args), render);
 
