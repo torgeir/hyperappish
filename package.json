@@ -4,20 +4,15 @@
   "description": "A minimal, hyperapp-like, wired action, state handling thingy that works with plain react components",
   "main": "dist/index.js",
   "scripts": {
-    "build": "babel index.js --out-dir dist",
-    "test": "jest",
+    "build": "esbuild index.js --bundle --outfile=dist/index.js",
+    "test": "node index.test.js",
     "prepare": "npm run build && npm run test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/torgeir/hyperappish.git"
   },
-  "keywords": [
-    "state",
-    "actions",
-    "hyperapp",
-    "react"
-  ],
+  "keywords": ["state", "actions", "hyperapp", "react"],
   "author": "@torgeir",
   "license": "MIT",
   "bugs": {
@@ -25,11 +20,6 @@
   },
   "homepage": "https://github.com/torgeir/hyperappish#readme",
   "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-core": "^6.26.3",
-    "babel-jest": "^22.4.3",
-    "babel-plugin-transform-object-rest-spread": "^6.26.0",
-    "babel-preset-env": "^1.7.0",
-    "jest": "^22.4.3"
+    "esbuild": "^0.25.7"
   }
 }
