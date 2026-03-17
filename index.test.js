@@ -122,6 +122,44 @@ test("middleware can change action semantics", (_, done) => {
   actions.counter.inc(41);
 });
 
+test("curried ops receive scoped state and actions", (_, done) => {
+  const state = {
+    counter: 41,
+  };
+  const ops = {
+    counter: {
+      inc: (n) => (counter) => counter + n,
+    },
+  };
+
+  const { run, actions } = mount(state, ops);
+  run(after(({ counter }) => assert.strictEqual(counter, 42), done));
+
+  actions.counter.inc(1);
+});
+
+test("curried ops can call other actions", (_, done) => {
+  const state = { counter: 41 };
+  const ops = {
+    counter: {
+      inc: (n) => (counter, actions) => {
+        setTimeout(() => actions.done());
+        return counter + n;
+      },
+    },
+    done: () => (s) => {
+      assert.strictEqual(s.counter, 42);
+      done();
+      return s;
+    },
+  };
+
+  const { run, actions } = mount(state, ops);
+  run((s) => s);
+
+  actions.counter.inc(1);
+});
+
 test("actions replace their scoped state in its entirety", (_, done) => {
   const state = {
     iAmRemoved: true,

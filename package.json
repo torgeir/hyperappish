@@ -3,8 +3,9 @@
   "version": "1.7.0",
   "description": "A minimal, hyperapp-like, wired action, state handling thingy that works with plain react components",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
-    "build": "esbuild index.js --bundle --outfile=dist/index.js",
+    "build": "esbuild index.js --bundle --outfile=dist/index.js && cp index.d.ts dist/index.d.ts",
     "test": "node index.test.js",
     "prepare": "npm run build && npm run test"
   },

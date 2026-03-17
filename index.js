@@ -93,7 +93,14 @@ export const mount = function (state, ops) {
   function callAction(action, next) {
     const path = action.path.slice(1);
     const ctx = path.length == 0 ? actions : getIn(actions, path);
-    const result = action.fn.call(ctx, ...action.args, action.state, actions);
+    const isCurried = action.fn.length === action.args.length;
+    const partial = isCurried && action.fn.call(ctx, ...action.args);
+    const result =
+      isCurried && isFunction(partial)
+        ? partial(action.state, actions)
+        : isCurried
+        ? partial
+        : action.fn.call(ctx, ...action.args, action.state, actions);
     if (result === undefined) {
       console.warn(
         `Action ${action.type}(${
